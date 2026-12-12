@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101116">
+<meta name="description" content="Hemanth Reddy P. — ECE student, electronics enthusiast and future technology innovator.">
+<title>Hemanth Reddy P. | Personal Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#0d0f13;
+--panel:rgba(25,28,36,.84);
+--text:#f5f6f8;
+--muted:#a7acb9;
+--accent:#a7f36b;
+--ink:#11150d;
+--line:rgba(255,255,255,.12);
+--wallpaper:none;
+--blur:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+margin:0;background:var(--bg);color:var(--text);
+font-family:"DM Sans",sans-serif;line-height:1.7;
+overflow-x:hidden;transition:background .3s,color .3s
+}
+body:before{
+content:"";position:fixed;inset:0;z-index:-2;
+background-image:var(--wallpaper),radial-gradient(ellipse at 15% 10%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 40%),linear-gradient(145deg,var(--bg),#08090c);
+background-size:cover;background-position:center
+}
+button,input,textarea,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img{max-width:100%;display:block}
+.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
+.glass{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur))}
+.topbar{
+position:fixed;z-index:50;top:13px;left:50%;transform:translateX(-50%);
+width:min(1160px,calc(100% - 24px));padding:10px 13px 10px 17px;
+border-radius:19px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+box-shadow:0 12px 40px #0003
+}
+.brand{display:flex;align-items:center;gap:10px;font-family:Manrope,sans-serif;font-weight:800}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;background:var(--accent);color:var(--ink);border-radius:12px}
+.brand small{display:block;color:var(--muted);font:10px "DM Sans",sans-serif;letter-spacing:1px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.btn,.icon-btn{
+border:1px solid var(--line);border-radius:12px;padding:11px 15px;
+background:#ffffff09;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+transition:.2s
+}
+.btn:hover,.icon-btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--ink);border-color:transparent;font-weight:800}
+.icon-btn{width:43px;height:43px;padding:0;font-size:24px}
+.menu-wrap{position:relative}
+.menu{
+position:absolute;right:0;top:calc(100% + 10px);width:225px;padding:9px;
+border-radius:17px;background:var(--panel);border:1px solid var(--line);
+box-shadow:0 20px 60px #0007;opacity:0;visibility:hidden;transform:translateY(-7px);transition:.2s
+}
+.menu.open{opacity:1;visibility:visible;transform:none}
+.menu-label{padding:8px 10px;color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.menu button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 10px;background:none;border:0;text-align:left;border-radius:10px}
+.menu button:hover{background:#ffffff0c;color:var(--accent)}
+main{padding-top:100px}
+.hero{
+min-height:590px;display:flex;align-items:center;position:relative;
+overflow:hidden;border-radius:30px;border:1px solid var(--line);
+background:linear-gradient(100deg,#08090cf2,#08090cba 60%,#08090c35),radial-gradient(circle at 80% 30%,#52633c66,transparent 40%),#15171d
+}
+.hero:before{content:"";position:absolute;inset:0;background:var(--hero-image,none) center/cover no-repeat;opacity:.55;z-index:0}
+.hero-content{position:relative;z-index:1;padding:clamp(26px,6vw,70px);max-width:800px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.dot{width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 5px #a7f36b20}
+h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.15;letter-spacing:-1.5px;margin-top:0}
+h1{font-size:clamp(42px,7vw,80px);margin:22px 0}
+h2{font-size:clamp(30px,4vw,47px);margin-bottom:14px}
+h3{font-size:21px;margin-bottom:12px}
+.accent{color:var(--accent)}
+.hero p{font-size:clamp(15px,2vw,18px);max-width:650px;color:#d4d6dc}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap;color:#d0d2d8;font-size:12px;margin-top:30px}
+.section{padding:80px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.kicker{font-size:10px;color:var(--accent);font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.muted{color:var(--muted)}
+.section-intro{max-width:470px;font-size:14px;color:var(--muted)}
+.stats,.grid-2,.grid-3,.grid-4{display:grid;gap:15px}
+.stats{grid-template-columns:repeat(4,1fr)}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{padding:25px;border:1px solid var(--line);border-radius:20px;background:var(--panel);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.stat-number{font:800 28px Manrope,sans-serif;color:var(--accent)}
+.stat-label{font-size:12px;color:var(--muted)}
+.about-visual{min-height:320px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 70% 20%,#a7f36b30,transparent 40%),var(--panel)}
+.monogram{font:800 100px Manrope,sans-serif;color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.card-icon{width:45px;height:45px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-size:22px;margin-bottom:20px}
+.card p{font-size:13px;color:var(--muted)}
+.project-card{overflow:hidden;padding:0}
+.project-top{padding:25px 25px 0}
+.project-bottom{padding:0 25px 25px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:5px 9px;margin:3px 3px 3px 0;color:var(--muted);font-size:10px}
+.skill-row{margin:19px 0}
+.skill-info{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin-bottom:8px}
+.skill-bar{height:6px;background:#ffffff12;border-radius:10px;overflow:hidden}
+.skill-bar span{height:100%;display:block;background:var(--accent);border-radius:10px}
+.timeline{border-left:1px solid var(--line);margin-left:8px;padding-left:24px}
+.timeline-item{position:relative;margin:0 0 27px}
+.timeline-item:before{content:"";position:absolute;left:-30px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px #a7f36b1a}
+.connect-panel{padding:clamp(25px,5vw,48px);border-radius:25px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+footer{border-top:1px solid var(--line);padding:25px 0 110px;color:var(--muted);font-size:11px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.read-story{display:none}
+.read-story.revealed{display:block}
+.scrim{position:fixed;inset:0;background:#0009;backdrop-filter:blur(6px);z-index:79;opacity:0;visibility:hidden;transition:.2s}
+.scrim.open{opacity:1;visibility:visible}
+.side-panel{
+position:fixed;z-index:80;right:0;top:0;width:min(520px,100%);height:100dvh;
+overflow:auto;background:var(--bg);border-left:1px solid var(--line);
+padding:25px;transform:translateX(102%);transition:transform .25s
+}
+.side-panel.open{transform:none}
+.panel-head{display:flex;justify-content:space-between;gap:15px;align-items:start;border-bottom:1px solid var(--line);padding:10px 0 20px;margin-bottom:22px}
+.panel-head h2{font-size:28px;margin-bottom:8px}
+.panel-head p{color:var(--muted);font-size:12px;margin:0}
+.close{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#ffffff08;font-size:22px}
+.panel-section{margin:23px 0 12px;font-size:10px;color:var(--muted);font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.setting-list{display:grid;gap:10px}
+.setting-option{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;border:1px solid var(--line);border-radius:14px;background:#ffffff05;text-align:left;width:100%}
+.setting-option:hover,.setting-option.selected{border-color:var(--accent);background:#ffffff09}
+.setting-option strong{display:block;font-size:13px}
+.setting-option small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.option-mark{color:var(--accent);font-size:20px}
+.theme-grid,.wallpaper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.theme-tile{padding:13px;border:1px solid var(--line);border-radius:14px;background:#ffffff05;text-align:left}
+.theme-tile.selected,.wallpaper-tile.selected{border:2px solid var(--accent)}
+.swatches{display:flex;gap:6px;margin-bottom:11px}
+.swatch{width:25px;height:25px;border-radius:8px;border:1px solid #ffffff33}
+.theme-tile strong{font-size:12px}
+.theme-tile small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.wallpaper-tile{height:145px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:#202a22;background-size:cover;background-position:center;text-align:left}
+.wallpaper-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d,transparent 75%)}
+.wallpaper-tile span{position:absolute;z-index:1;bottom:10px;left:12px;font-weight:800;font-size:12px}
+.wallpaper-tile i{position:absolute;z-index:1;right:10px;bottom:10px}
+.social-list{display:grid;gap:13px}
+.social-card{display:flex;align-items:center;gap:15px;padding:16px;border:1px solid var(--line);border-radius:17px;background:#ffffff05}
+.social-card:hover{border-color:var(--accent)}
+.social-logo{width:54px;height:54px;object-fit:contain;padding:7px;border-radius:13px;background:white}
+.social-card strong{display:block;font-size:14px}
+.social-card small{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.social-arrow{margin-left:auto;color:var(--accent);font-size:20px}
+.contact-form{display:grid;gap:14px}
+.field{display:grid;gap:7px}
+.field label{font-size:11px;color:var(--muted);font-weight:700}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#ffffff08;color:var(--text);font-size:13px}
+.field select option{background:var(--bg)}
+.field textarea{min-height:130px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-note{font-size:10px;color:var(--muted)}
+.form-status{display:none;padding:12px;border:1px solid var(--accent);border-radius:12px;font-size:12px}
+.form-status.show{display:block}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.toggle-row strong{font-size:13px;display:block}
+.toggle-row small{font-size:11px;color:var(--muted);display:block}
+.switch{width:45px;height:25px;position:relative;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;border-radius:30px;background:#555;cursor:pointer}
+.switch span:before{content:"";position:absolute;width:17px;height:17px;left:4px;top:4px;background:white;border-radius:50%;transition:.2s}
+.switch input:checked+span{background:var(--accent)}
+.switch input:checked+span:before{transform:translateX(20px);background:var(--ink)}
+.taskbar{
+position:fixed;z-index:40;bottom:12px;left:50%;transform:translateX(-50%);
+display:flex;align-items:center;gap:5px;padding:7px;border-radius:17px;
+max-width:calc(100% - 20px);box-shadow:0 12px 45px #0005
+}
+.task-item{display:grid;place-items:center;gap:2px;min-width:55px;padding:8px 9px;border:0;border-radius:11px;background:none;color:var(--muted);font-size:9px}
+.task-item:hover,.task-item.active{background:#ffffff10;color:var(--accent)}
+.task-item b{font-size:18px;font-weight:400}
+.task-time{padding:0 8px;color:var(--muted);font-size:11px;white-space:nowrap}
+.toast{position:fixed;z-index:120;bottom:88px;left:50%;transform:translateX(-50%);padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:12px;opacity:0;visibility:hidden;transition:.2s;max-width:90%;text-align:center}
+.toast.show{opacity:1;visibility:visible}
+.call-overlay{position:fixed;z-index:110;inset:0;background:#05070bee;backdrop-filter:blur(18px);display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:.25s}
+.call-overlay.open{opacity:1;visibility:visible}
+.call-card{width:min(420px,100%);padding:35px 25px;text-align:center;border-radius:25px}
+.call-orb{width:100px;height:100px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:var(--ink);font-size:37px;margin:10px auto 28px;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 20px #a7f36b18,0 0 0 38px #a7f36b09}}
+.call-card p{font-size:13px;color:var(--muted)}
+.call-status{color:var(--accent);font-size:11px;letter-spacing:2px;margin:18px 0}
+.reduced-motion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.compact-mode .section{padding-top:45px;padding-bottom:45px}
+@media(max-width:800px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.grid-3,.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-2{grid-template-columns:1fr}
+.section-head{display:block}
+.section-intro{margin-top:15px}
+.hero{min-height:540px}
+.connect-panel{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:520px){
+.wrap{width:calc(100% - 22px)}
+.topbar{top:8px;width:calc(100% - 16px);padding:8px}
+.brand-mark{width:34px;height:34px}
+.brand-copy small{font-size:8px}
+.call-button{padding:10px;font-size:10px}
+.icon-btn{width:39px;height:39px}
+main{padding-top:80px}
+.hero{min-height:560px;border-radius:21px}
+.hero-content{padding:25px 20px}
+.section{padding:55px 0}
+.stats{gap:9px}
+.stat-card{padding:15px}
+.grid-3,.grid-4{grid-template-columns:1fr}
+.card{padding:20px}
+.side-panel{padding:18px}
+.form-row{grid-template-columns:1fr}
+.task-item{min-width:43px;padding:7px}
+.task-item span{font-size:8px}
+.task-time{font-size:9px;padding:0 4px}
+}
+</style>
+</head>
+
+<body>
+<header class="topbar glass">
+<a href="#home" class="brand" data-home-link>
+<span class="brand-mark">H</span>
+<span>HEMANTH REDDY<small>ENGINEER IN THE MAKING</small></span>
+</a>
+
+<div class="top-actions">
+<button class="btn primary call-button" data-action="call">☎ <span>Book a Free Call</span></button>
+<div class="menu-wrap">
+<button class="icon-btn" id="menuButton" aria-label="Open navigation menu" aria-expanded="false">⋮</button>
+<nav class="menu" id="menu">
+<div class="menu-label">Navigation</div>
+<button data-view="home">⌂ Home</button>
+<button data-view="ideas">✧ Ideas</button>
+<button data-view="join">◎ Join with Us</button>
+<button data-view="settings">⚙ Settings</button>
+<button data-view="contact">✉ Contact</button>
+</nav>
+</div>
+</div>
+</header>
+
+<main class="wrap">
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="eyebrow"><span class="dot"></span> ECE STUDENT · TECHNOLOGY ENTHUSIAST</div>
+<h1>Building ideas.<br>Creating <span class="accent">tomorrow.</span></h1>
+<p>I'm Hemanth Reddy P., an Electronics and Communication Engineering student exploring electronics, embedded systems, artificial intelligence, software, and next-generation technology.</p>
+<div class="hero-buttons">
+<button class="btn primary" data-action="read-story">Read Full Story ↗</button>
+<button class="btn" data-view="contact">Let's Connect ↗</button>
+</div>
+<div class="hero-meta">
+<span>⌁ Electronics & Hardware</span>
+<span>⌘ AI & Software</span>
+<span>↗ Innovation & Business</span>
+</div>
+</div>
+</section>
+
+<section class="section compact">
+<div class="stats">
+<div class="card stat-card"><div class="stat-number">ECE</div><div class="stat-label">Engineering Student</div></div>
+<div class="card stat-card"><div class="stat-number">04+</div><div class="stat-label">Core Technical Skills</div></div>
+<div class="card stat-card"><div class="stat-number">∞</div><div class="stat-label">Ideas to Explore</div></div>
+<div class="card stat-card"><div class="stat-number">01</div><div class="stat-label">Big Vision: Build Technology</div></div>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="section-head">
+<div><div class="kicker">01 / About Me</div><h2>Curiosity into <span class="accent">creation.</span></h2></div>
+<p class="section-intro">Learning the fundamentals, experimenting with technology, and developing practical solutions one step at a time.</p>
+</div>
+<div class="grid-2">
+<div class="card about-visual">
+<div class="eyebrow">MY JOURNEY</div>
+<div class="monogram">HR.</div>
+<div><h3>Think creatively.<br>Build practically.</h3><p class="muted">Innovate continuously.</p></div>
+</div>
+<div class="card">
+<h3>Hello, I'm Hemanth.</h3>
+<p class="muted">I am a first-year Electronics and Communication Engineering (ECE) student at Saveetha University. I am passionate about electronics, embedded systems, semiconductor technology, artificial intelligence, software development, and entrepreneurship.</p>
+<p class="muted">My goal is to transform ideas into practical solutions by combining hardware and software. I believe learning should go beyond textbooks. Every project is an opportunity to understand technology, solve problems, and develop useful skills.</p>
+<p class="muted">I am continuously learning, experimenting, and working toward becoming an innovative engineer and future entrepreneur.</p>
+<button class="btn primary" data-action="read-story">Discover My Full Story ↗</button>
+</div>
+</div>
+</section>
+
+<section class="section" id="interests">
+<div class="section-head">
+<div><div class="kicker">02 / What I Explore</div><h2>My technical <span class="accent">interests.</span></h2></div>
+</div>
+<div class="grid-3">
+<div class="card"><div class="card-icon">⌁</div><h3>Electronics & Embedded Systems</h3><p>Electronic circuits, microcontrollers, sensors, switching circuits, and intelligent hardware prototypes.</p></div>
+<div class="card"><div class="card-icon">▦</div><h3>Semiconductors & Processors</h3><p>Diodes, transistors, MOSFETs, integrated circuits, digital logic, processor architecture, and chip design.</p></div>
+<div class="card"><div class="card-icon">✳</div><h3>Artificial Intelligence</h3><p>AI applications, intelligent automation, data-driven systems, and combining AI with electronic devices.</p></div>
+<div class="card"><div class="card-icon">⌘</div><h3>Software Development</h3><p>Programming, HTML, CSS, JavaScript, websites, applications, and connected systems.</p></div>
+<div class="card"><div class="card-icon">⌁</div><h3>IoT & Smart Automation</h3><p>Connecting sensors, controllers, and electronic devices to monitor conditions and automate tasks.</p></div>
+<div class="card"><div class="card-icon">↗</div><h3>Entrepreneurship</h3><p>Identifying practical problems, developing products, exploring business ideas, and building an independent technology company.</p></div>
+</div>
+</section>
+
+<section class="section" id="projects">
+<div class="section-head">
+<div><div class="kicker">03 / Selected Work</div><h2>Projects & <span class="accent">ideas.</span></h2></div>
+<p class="section-intro">Practical experimentation is how I connect classroom concepts with real-world technology.</p>
+</div>
+<div class="grid-2">
+<div class="card project-card">
+<div class="project-top"><div class="card-icon">🌡</div><div class="kicker">PROJECT 01</div><h3>Smart Room Temperature & Fan Control</h3><p>A smart automation project designed to monitor room conditions and control a fan using an ESP32 microcontroller and environmental sensors.</p></div>
+<div class="project-bottom"><span class="tag">ESP32</span><span class="tag">DHT11</span><span class="tag">LDR</span><span class="tag">IR Sensor</span><span class="tag">Relay</span><span class="tag">Wi-Fi</span><p class="muted">The system explores temperature-based fan control, sensor monitoring, wireless connectivity, and manual control through a web interface.</p></div>
+</div>
+<div class="card project-card">
+<div class="project-top"><div class="card-icon">☀</div><div class="kicker">PROJECT 02</div><h3>Solar Battery Charging & Energy Monitoring</h3><p>A developing project idea focused on using solar energy to charge a battery and make renewable energy more accessible.</p></div>
+<div class="project-bottom"><span class="tag">Solar Energy</span><span class="tag">Charging Circuits</span><span class="tag">Voltage Regulation</span><span class="tag">Protection</span><p class="muted">Future possibilities include battery-level monitoring, charging-status indicators, and intelligent energy management.</p></div>
+</div>
+<div class="card project-card">
+<div class="project-top"><div class="card-icon">⌘</div><div class="kicker">PROJECT 03</div><h3>Embedded Systems & Smart Devices</h3><p>Exploring practical electronic devices using microcontrollers, sensors, switching circuits, and embedded programming.</p></div>
+<div class="project-bottom"><span class="tag">Microcontrollers</span><span class="tag">Sensors</span><span class="tag">Automation</span><p class="muted">Future concepts include intelligent lighting, energy monitoring, automated appliances, and sensor-based security.</p></div>
+</div>
+<div class="card project-card">
+<div class="project-top"><div class="card-icon">▦</div><div class="kicker">PROJECT 04</div><h3>Future Semiconductor & Hardware Innovations</h3><p>Long-term interests include digital circuit design, transistor-level electronics, processor architecture, chip design, and hardware-software integration.</p></div>
+<div class="project-bottom"><span class="tag">Digital Logic</span><span class="tag">FPGA</span><span class="tag">Processor Design</span><span class="tag">Semiconductors</span><p class="muted">Building a strong foundation before progressing toward advanced hardware and semiconductor technologies.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="skills">
+<div class="section-head"><div><div class="kicker">04 / Capabilities</div><h2>Skills I'm <span class="accent">developing.</span></h2></div></div>
+<div class="grid-2">
+<div class="card">
+<h3>Technical skills</h3>
+<p class="muted">My learning journey is ongoing. These are the main areas I am developing.</p>
+<div class="skill-row"><div class="skill-info"><span>Digital Electronics</span><span>Learning</span></div><div class="skill-bar"><span style="width:55%"></span></div></div>
+<div class="skill-row"><div class="skill-info"><span>Power Electronics</span><span>Learning</span></div><div class="skill-bar"><span style="width:45%"></span></div></div>
+<div class="skill-row"><div class="skill-info"><span>C Programming</span><span>Learning</span></div><div class="skill-bar"><span style="width:35%"></span></div></div>
+<div class="skill-row"><div class="skill-info"><span>HTML & Web Development</span><span>Learning</span></div><div class="skill-bar"><span style="width:50%"></span></div></div>
+</div>
+<div class="card">
+<h3>My approach</h3>
+<div class="timeline">
+<div class="timeline-item"><strong>Understand</strong><p class="muted">Learn the fundamentals and identify the problem.</p></div>
+<div class="timeline-item"><strong>Design</strong><p class="muted">Plan a practical solution using available resources.</p></div>
+<div class="timeline-item"><strong>Build & Test</strong><p class="muted">Create prototypes, test them, and learn from mistakes.</p></div>
+<div class="timeline-item"><strong>Improve</strong><p class="muted">Refine the design and explore future possibilities.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section read-story" id="fullStory">
+<div class="section-head"><div><div class="kicker">05 / The Bigger Picture</div><h2>My vision & <span class="accent">next move.</span></h2></div></div>
+<div class="card">
+<h3>My Vision and Ambition</h3>
+<p class="muted">My long-term vision is to build an innovative technology company that develops intelligent electronic devices, advanced hardware systems, AI-powered solutions, and software platforms.</p>
+<p class="muted">I aspire to explore processor architecture, semiconductor design, embedded computing, operating systems, and connected electronic devices. In the future, I want to develop my own technology ecosystem in which hardware and software work together to create useful, affordable, and reliable products.</p>
+<p class="muted">My ambition is not simply to use existing technology but to understand how it works, improve it, and eventually create my own solutions that address real-world challenges.</p>
+
+<h3>My Skills and Learning Journey</h3>
+<p class="muted">I am building my skills step by step through academic study, practical experiments, and independent learning. My learning interests include electronics fundamentals, digital logic, sensors, microcontrollers, ESP32-based embedded systems, IoT, HTML, CSS, JavaScript, programming, Python, introductory AI concepts, and technical problem-solving.</p>
+
+<h3>My Future Goals</h3>
+<p class="muted">My future goals include becoming proficient in electronics and embedded systems, developing advanced hardware and software projects, learning semiconductor and processor design, exploring AI-powered devices, and eventually establishing my own technology company.</p>
+<p class="muted">I also want to develop the business, product-design, and leadership skills needed to turn technical ideas into successful products. Every project I build today is a step toward that larger vision.</p>
+
+<h3>Let's Build Something Meaningful</h3>
+<p class="muted">I welcome opportunities to learn, collaborate, exchange ideas, and work with people who are passionate about technology and innovation. Whether it involves electronics, embedded systems, AI, software development, or entrepreneurship, I am always interested in exploring new possibilities and turning ideas into reality.</p>
+<p class="accent"><strong>Think creatively. Build practically. Innovate continuously.</strong></p>
+<p class="muted">This is only the beginning of my journey in technology.</p>
+<button class="btn primary" data-view="contact">Connect With Me ↗</button>
+</div>
+</section>
+
+<section class="section">
+<div class="connect-panel glass">
+<div><div class="kicker">LET'S CONNECT</div><h2>Ideas grow when<br>we <span class="accent">work together.</span></h2><p class="muted">Interested in technology, electronics, AI, or collaboration? Let's start a conversation.</p></div>
+<button class="btn primary" data-view="join">Find My Socials ↗</button>
+</div>
+</section>
+
+<footer>
+<div class="footer-inner wrap">
+<span>© <span id="year"></span> <strong>Hemanth Reddy P.</strong> · Personal Portfolio</span>
+<span>Designed with curiosity and ambition.</span>
+</div>
+</footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="side-panel" id="sidePanel" aria-hidden="true">
+<div class="panel-head">
+<div><h2 id="panelTitle">Settings</h2><p id="panelSubtitle">Personalize your experience.</p></div>
+<button class="close" id="closePanel" aria-label="Close panel">×</button>
+</div>
+<div id="panelContent"></div>
+</aside>
+
+<div class="taskbar glass">
+<button class="task-item active" data-view="home"><b>⌂</b><span>Home</span></button>
+<button class="task-item" data-view="ideas"><b>✧</b><span>Ideas</span></button>
+<button class="task-item" data-view="join"><b>◎</b><span>Socials</span></button>
+<button class="task-item" data-view="settings"><b>⚙</b><span>Settings</span></button>
+<button class="task-item" data-view="contact"><b>✉</b><span>Contact</span></button>
+<span class="task-time" id="taskTime"></span>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="call-overlay" id="callOverlay" aria-hidden="true">
+<div class="call-card glass">
+<div class="call-orb">☎</div>
+<h2>Call is Connecting<br>to Hemanth</h2>
+<p>Please wait while the connection is being prepared.</p>
+<div class="call-status">● CONNECTING...</div>
+<p class="form-note">This screen is a visual call simulation. It does not establish a real phone call.</p>
+<button class="btn" id="muteCall">Mute Music</button>
+<button class="btn primary" id="endCall">End Call ×</button>
+</div>
+</div>
+<audio id="callAudio" loop preload="none"></audio>
+
+<script>
+(function(){
+"use strict";
+
+const $ = (s,root=document)=>root.querySelector(s);
+const $$ = (s,root=document)=>Array.from(root.querySelectorAll(s));
+const body=document.body;
+const menu=$("#menu"),menuButton=$("#menuButton");
+const sidePanel=$("#sidePanel"),scrim=$("#scrim");
+const panelTitle=$("#panelTitle"),panelSubtitle=$("#panelSubtitle"),panelContent=$("#panelContent");
+const toast=$("#toast"),callOverlay=$("#callOverlay"),callAudio=$("#callAudio");
+
+let activeView="home";
+let selectedTheme=storageGet("hr-theme")||"midnight";
+let selectedWallpaper=storageGet("hr-wallpaper")||"none";
+let toastTimer;
+
+function storageGet(key){
+ try{return localStorage.getItem(key)}catch(e){return null}
+}
+function storageSet(key,value){
+ try{localStorage.setItem(key,value)}catch(e){}
+}
+function notify(message){
+ toast.textContent=message;
+ toast.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.classList.remove("show"),3000);
+}
+
+function assetCandidates(file){
+ return [
+ "images/"+file,
+ "photos/"+file,
+ "image/"+file,
+ file
+ ];
+}
+function findAsset(file,callback){
+ const candidates=assetCandidates(file);
+ let index=0;
+ function next(){
+  if(index>=candidates.length){callback(null);return}
+  const url=candidates[index++];
+  const image=new Image();
+  image.onload=()=>callback(url);
+  image.onerror=next;
+  image.src=url;
+ }
+ next();
+}
+function loadImageElement(img,file){
+ findAsset(file,url=>{
+  if(url)img.src=url;
+ });
+}
+
+const themes=[
+ {id:"frosted",name:"Frosted",colors:["#fff6cf","#e9dfb6","#bfa75a"],bg:"#fff7d8",panel:"rgba(255,250,225,.88)",text:"#292719",muted:"#716b55",accent:"#d5a900",ink:"#211b06",line:"rgba(60,48,10,.16)",blur:"20px",desc:"Warm frosted yellow"},
+ {id:"classic",name:"Classic",colors:["#ffffff","#f1f3f7","#e7a84b"],bg:"#f5f6fa",panel:"rgba(255,255,255,.88)",text:"#222631",muted:"#747b89",accent:"#d99426",ink:"#211707",line:"rgba(20,25,35,.13)",blur:"18px",desc:"Clean and bright"},
+ {id:"grey",name:"Grey",colors:["#17191d","#30343a","#b7c0ca"],bg:"#17191d",panel:"rgba(40,43,49,.86)",text:"#f2f3f5",muted:"#b7c0ca",accent:"#aeb9c6",ink:"#17191d",line:"rgba(255,255,255,.14)",blur:"18px",desc:"Soft monochrome"},
+ {id:"aqua",name:"Aqua",colors:["#071c22","#0b454d","#49e5d2"],bg:"#071c22",panel:"rgba(8,48,55,.85)",text:"#e9ffff",muted:"#a0c5c8",accent:"#49e5d2",ink:"#04201f",line:"rgba(255,255,255,.13)",blur:"18px",desc:"Cool teal tones"},
+ {id:"blue",name:"Blue",colors:["#071426","#173d68","#69a9ff"],bg:"#071426",panel:"rgba(15,39,69,.87)",text:"#f0f5ff",muted:"#a9bdd9",accent:"#69a9ff",ink:"#071426",line:"rgba(255,255,255,.13)",blur:"18px",desc:"Deep blue glass"},
+ {id:"bubble",name:"Bubble",colors:["#211021","#572448","#ff8ecb"],bg:"#211021",panel:"rgba(56,25,52,.86)",text:"#fff0fa",muted:"#d0a7c2",accent:"#ff8ecb",ink:"#2c0d22",line:"rgba(255,255,255,.14)",blur:"18px",desc:"Playful pink tones"},
+ {id:"metal",name:"Metal",colors:["#202226","#41464e","#d4d9df"],bg:"#202226",panel:"rgba(55,59,65,.86)",text:"#f4f6f8",muted:"#c0c5cd",accent:"#d4d9df",ink:"#202226",line:"rgba(255,255,255,.15)",blur:"18px",desc:"Brushed metallic look"},
+ {id:"batman",name:"Batman",colors:["#090a0b","#242424","#f3cb2f"],bg:"#090a0b",panel:"rgba(31,32,34,.9)",text:"#f8f7f0",muted:"#b6b6ad",accent:"#f3cb2f",ink:"#181500",line:"rgba(255,255,255,.14)",blur:"18px",desc:"Black with signal yellow"},
+ {id:"olive",name:"Olive",colors:["#11180f","#344627","#a8d66d"],bg:"#11180f",panel:"rgba(35,48,29,.87)",text:"#f1f7e9",muted:"#b7c6a9",accent:"#a8d66d",ink:"#17210e",line:"rgba(255,255,255,.13)",blur:"18px",desc:"Nature-inspired green"},
+ {id:"sunset",name:"Sunset",colors:["#26120e","#773a27","#ff955e"],bg:"#26120e",panel:"rgba(69,34,25,.87)",text:"#fff0e9",muted:"#d6b1a4",accent:"#ff955e",ink:"#32150a",line:"rgba(255,255,255,.14)",blur:"18px",desc:"Warm orange glow"},
+ {id:"blood",name:"Blood",colors:["#180809","#53171d","#ff5365"],bg:"#180809",panel:"rgba(59,18,23,.88)",text:"#fff0f1",muted:"#d2a5aa",accent:"#ff5365",ink:"#30080d",line:"rgba(255,255,255,.14)",blur:"18px",desc:"Dark crimson"},
+ {id:"midnight",name:"Midnight",colors:["#030507","#101827","#8da4ff"],bg:"#030507",panel:"rgba(18,24,37,.88)",text:"#f4f6ff",muted:"#a7acb9",accent:"#8da4ff",ink:"#091124",line:"rgba(255,255,255,.13)",blur:"18px",desc:"Dark and focused"}
+];
+
+const wallpapers=[
+ {id:"forest",name:"Forest",file:"wallpaper1.jpg",fallback:"linear-gradient(145deg,#426b45,#0b180f)"},
+ {id:"sunny",name:"Sunny",file:"wallpaper2.jpg",fallback:"radial-gradient(circle at 70% 20%,#ffe7a2,transparent 32%),linear-gradient(145deg,#e5a84b,#8a492f)"},
+ {id:"sunset",name:"Sunset",file:"wallpaper3.jpg",fallback:"linear-gradient(155deg,#2b1a3d,#ed7351 60%,#ffc87b)"},
+ {id:"horror",name:"Horror",file:"wallpapers",fallback:"radial-gradient(circle at 50% 30%,#6b222b,transparent 36%),linear-gradient(145deg,#170b12,#060709)"}
+];
+
+function setTheme(id,save=true){
+ const theme=themes.find(t=>t.id===id)||themes.find(t=>t.id==="midnight");
+ selectedTheme=theme.id;
+ const root=document.documentElement;
+ root.style.setProperty("--bg",theme.bg);
+ root.style.setProperty("--panel",theme.panel);
+ root.style.setProperty("--text",theme.text);
+ root.style.setProperty("--muted",theme.muted);
+ root.style.setProperty("--accent",theme.accent);
+ root.style.setProperty("--ink",theme.ink);
+ root.style.setProperty("--line",theme.line);
+ root.style.setProperty("--blur",theme.blur);
+ root.style.setProperty("--accent-rgb","167,243,107");
+ body.style.color=theme.text;
+ document.querySelector('meta[name="theme-color"]').content=theme.bg;
+ if(save)storageSet("hr-theme",theme.id);
+ $$(".theme-tile").forEach(tile=>tile.classList.toggle("selected",tile.dataset.theme===theme.id));
+}
+function applyWallpaper(id,save=true){
+ selectedWallpaper=id;
+ if(save)storageSet("hr-wallpaper",id);
+ const wallpaper=wallpapers.find(w=>w.id===id);
+ const root=document.documentElement;
+ if(!wallpaper){
+  root.style.setProperty("--wallpaper","none");
+  $(".hero").style.setProperty("--hero-image","none");
+  $$(".wallpaper-tile").forEach(tile=>tile.classList.toggle("selected",tile.dataset.wallpaper==="none"));
+  return;
+ }
+ findAsset(wallpaper.file,url=>{
+  if(selectedWallpaper!==id)return;
+  const image=url?'url("'+url+'")':null;
+  root.style.setProperty("--wallpaper",image?'linear-gradient(#0005,#0005),'+image:wallpaper.fallback);
+  $(".hero").style.setProperty("--hero-image",image||"none");
+ });
+ $$(".wallpaper-tile").forEach(tile=>tile.classList.toggle("selected",tile.dataset.wallpaper===id));
+}
+
+function closeMenu(){
+ menu.classList.remove("open");
+ menuButton.setAttribute("aria-expanded","false");
+}
+function toggleMenu(){
+ const open=menu.classList.toggle("open");
+ menuButton.setAttribute("aria-expanded",String(open));
+}
+function closePanel(){
+ sidePanel.classList.remove("open");
+ scrim.classList.remove("open");
+ sidePanel.setAttribute("aria-hidden","true");
+}
+function panelHeader(title,subtitle){
+ panelTitle.textContent=title;
+ panelSubtitle.textContent=subtitle;
+}
+function openPanel(view){
+ closeMenu();
+ activeView=view;
+ sidePanel.classList.add("open");
+ scrim.classList.add("open");
+ sidePanel.setAttribute("aria-hidden","false");
+ if(view==="settings")renderSettingsHome();
+ if(view==="ideas")renderIdeas();
+ if(view==="join")renderSocials();
+ if(view==="contact")renderContact();
+ $$(".task-item").forEach(item=>item.classList.toggle("active",item.dataset.view===view));
+}
+function navigate(view){
+ closeMenu();
+ if(view==="settings"||view==="ideas"||view==="join"||view==="contact"){
+  openPanel(view);return;
+ }
+ closePanel();
+ activeView="home";
+ $$(".task-item").forEach(item=>item.classList.toggle("active",item.dataset.view==="home"));
+ if(view==="home")window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderSettingsHome(){
+ panelHeader("Settings","Personalize the look and feel of this space.");
+ panelContent.innerHTML=`
+ <div class="panel-section">Personalization</div>
+ <div class="setting-list">
+ <button class="setting-option" data-settings-page="appearance"><span><strong>Appearance</strong><small>Choose a color theme.</small></span><span class="option-mark">›</span></button>
+ <button class="setting-option" data-settings-page="wallpaper"><span><strong>Wallpaper</strong><small>Choose one of four backgrounds.</small></span><span class="option-mark">›</span></button>
+ <button class="setting-option" data-settings-page="widgets"><span><strong>Widgets</strong><small>Control clock and page details.</small></span><span class="option-mark">›</span></button>
+ <button class="setting-option" data-settings-page="window"><span><strong>Window control</strong><small>Manage animation and full screen.</small></span><span class="option-mark">›</span></button>
+ </div>
+ <div class="panel-section">Current setup</div>
+ <div class="setting-option"><span><strong>${themes.find(t=>t.id===selectedTheme).name} theme</strong><small>${wallpapers.find(w=>w.id===selectedWallpaper)?.name||"Default"} wallpaper</small></span><span class="option-mark">✓</span></div>`;
+}
+function renderAppearance(){
+ panelHeader("Appearance","Choose a theme for the entire interface.");
+ panelContent.innerHTML=`
+ <button class="setting-option" id="settingsBack"><span><strong>‹ Back to Settings</strong></span></button>
+ <div class="panel-section">Color themes</div>
+ <div class="theme-grid">${themes.map(t=>`
+ <button class="theme-tile ${t.id===selectedTheme?"selected":""}" data-theme="${t.id}">
+ <div class="swatches">${t.colors.map(c=>`<span class="swatch" style="background:${c}"></span>`).join("")}</div>
+ <strong>${t.name}</strong><small>${t.desc}</small></button>`).join("")}</div>`;
+}
+function renderWallpaper(){
+ panelHeader("Wallpaper","Choose a background image.");
+ panelContent.innerHTML=`
+ <button class="setting-option" id="settingsBack"><span><strong>‹ Back to Settings</strong></span></button>
+ <div class="panel-section">Available wallpapers</div>
+ <div class="wallpaper-grid">${wallpapers.map(w=>`
+ <button class="wallpaper-tile ${w.id===selectedWallpaper?"selected":""}" data-wallpaper="${w.id}" style="background-image:${w.fallback}">
+ <span>${w.name}</span><i>${w.id===selectedWallpaper?"✓":""}</i></button>`).join("")}</div>
+ <button class="btn window-action" id="clearWallpaper">Restore Default Background</button>`;
+ wallpapers.forEach(w=>{
+  const tile=$(`[data-wallpaper="${w.id}"]`);
+  findAsset(w.file,url=>{if(url)tile.style.backgroundImage=`url("${url}")`});
+ });
+}
+function renderWidgets(){
+ panelHeader("Widgets","Customize small interface details.");
+ const settings=[
+  ["clockToggle","Show clock","Display the current time in the taskbar.",storageGet("hr-clock")!=="off"],
+  ["dateToggle","Show date on clock","Show the full date when viewing the clock tooltip.",storageGet("hr-date")==="on"],
+  ["projectsToggle","Show projects","Display project cards on the home page.",storageGet("hr-projects")!=="off"],
+  ["motionToggle","Reduce motion","Reduce animated transitions.",storageGet("hr-motion")==="on"],
+  ["compactToggle","Compact layout","Use tighter section spacing.",storageGet("hr-compact")==="on"]
+ ];
+ panelContent.innerHTML=`<button class="setting-option" id="settingsBack"><span><strong>‹ Back to Settings</strong></span></button><div class="panel-section">Interface controls</div>`+
+ settings.map(s=>`<div class="toggle-row"><div><strong>${s[1]}</strong><small>${s[2]}</small></div><label class="switch"><input type="checkbox" id="${s[0]}" ${s[3]?"checked":""}><span></span></label></div>`).join("");
+}
+function renderWindowControls(){
+ panelHeader("Window control","Manage the page display.");
+ panelContent.innerHTML=`
+ <button class="setting-option" id="settingsBack"><span><strong>‹ Back to Settings</strong></span></button>
+ <div class="panel-section">Display</div>
+ <button class="setting-option window-action" id="fullscreenButton"><span><strong>Enter Full Screen</strong><small>Use the full browser display.</small></span><span class="option-mark">⛶</span></button>
+ <button class="setting-option window-action" id="resetSettings"><span><strong>Reset Settings</strong><small>Restore the default theme and options.</small></span><span class="option-mark">↺</span></button>`;
+}
+function renderIdeas(){
+ panelHeader("Ideas & Vision","My journey in engineering and innovation.");
+ panelContent.innerHTML=`
+ <div class="panel-section">About Me</div>
+ <div class="card"><h3>Hemanth Reddy P.</h3>
+ <p class="muted">I am a first-year Electronics and Communication Engineering student passionate about electronics, embedded systems, semiconductor technology, artificial intelligence, software development, and entrepreneurship.</p>
+ <p class="muted">My goal is to transform ideas into practical, real-world solutions by combining hardware and software. Every project is an opportunity to explore new technologies, solve problems, and develop skills.</p></div>
+ <div class="panel-section">My Vision and Ambition</div>
+ <div class="card"><p class="muted">My long-term vision is to build an innovative technology company that develops intelligent electronic devices, advanced hardware systems, AI-powered solutions, and software platforms.</p>
+ <p class="muted">I aspire to explore processor architecture, semiconductor design, embedded computing, operating systems, and connected electronic devices. I want to develop a technology ecosystem in which hardware and software work together to create useful, affordable, and reliable products.</p></div>
+ <div class="panel-section">Technical Interests</div>
+ <div class="setting-list">
+ <div class="setting-option"><span><strong>Electronics & Embedded Systems</strong><small>Circuits, sensors, microcontrollers, and hardware prototypes.</small></span></div>
+ <div class="setting-option"><span><strong>Semiconductors & Processors</strong><small>Transistors, MOSFETs, ICs, processor architecture, and chip design.</small></span></div>
+ <div class="setting-option"><span><strong>Artificial Intelligence</strong><small>Intelligent automation and AI-enabled electronic devices.</small></span></div>
+ <div class="setting-option"><span><strong>Software Development</strong><small>Programming, websites, applications, and connected systems.</small></span></div>
+ <div class="setting-option"><span><strong>IoT & Smart Automation</strong><small>Connected sensors, controllers, and automated devices.</small></span></div>
+ <div class="setting-option"><span><strong>Entrepreneurship</strong><small>Useful products, practical ideas, and independent business.</small></span></div>
+ </div>
+ <div class="panel-section">My Projects</div>
+ <div class="card"><h3>01. Smart Room Temperature and Fan Control</h3><p class="muted">An ESP32-based system using a DHT11, LDR, IR sensor, and relay to explore environmental monitoring and automatic fan control.</p></div>
+ <div class="card" style="margin-top:12px"><h3>02. Solar Battery Charging</h3><p class="muted">A developing concept exploring solar panels, charging circuits, voltage regulation, and battery protection.</p></div>
+ <div class="card" style="margin-top:12px"><h3>03. Embedded Systems</h3><p class="muted">Future possibilities include intelligent lighting, energy monitoring, automated appliances, and sensor-based security.</p></div>
+ <div class="card" style="margin-top:12px"><h3>04. Semiconductor Innovations</h3><p class="muted">Long-term interests include digital circuit design, FPGA development, processor design, and semiconductor technologies.</p></div>
+ <div class="panel-section">Future Goals</div>
+ <div class="card"><p class="muted">I aim to develop advanced hardware and software projects, learn semiconductor and processor design, explore AI-powered devices, and eventually establish my own technology company. I also want to develop product-design, business, and leadership skills.</p><p class="accent"><strong>Think creatively. Build practically. Innovate continuously.</strong></p></div>
+ <button class="btn primary window-action" data-action="read-story">Read Full Story ↗</button>`;
+}
+function renderSocials(){
+ panelHeader("Join with Us","Connect with me on social media.");
+ panelContent.innerHTML=`
+ <div class="panel-section">My Social Media</div>
+ <div class="social-list">
+ <a class="social-card" href="https://www.instagram.com/__hemanth__reddy__?hvrq=MXEweHlienR4OWFr" target="_blank" rel="noopener noreferrer">
+ <img class="social-logo" data-asset="instagramlogo.jpg" alt="Instagram logo">
+ <div><strong>Instagram</strong><small>Follow me on Instagram</small><small>instagram.com/__hemanth__reddy__</small></div><span class="social-arrow">↗</span></a>
+ <a class="social-card" href="https://github.com/hemanthreddyp191-ai" target="_blank" rel="noopener noreferrer">
+ <img class="social-logo" data-asset="githublogo.jpg" alt="GitHub logo">
+ <div><strong>GitHub</strong><small>Explore my code and projects</small><small>github.com/hemanthreddyp191-ai</small></div><span class="social-arrow">↗</span></a>
+ </div>
+ <div class="panel-section">Let's Collaborate</div>
+ <div class="card"><p class="muted">I welcome opportunities to learn, collaborate, exchange ideas, and work with people interested in electronics, embedded systems, AI, software, and innovation.</p><button class="btn primary" data-view="contact">Contact Me ↗</button></div>`;
+ panelContent.querySelectorAll("img[data-asset]").forEach(img=>loadImageElement(img,img.dataset.asset));
+}
+function renderContact(){
+ panelHeader("Let's Talk","Send a message about collaboration, projects, or ideas.");
+ panelContent.innerHTML=`
+ <div class="panel-section">Contact Form</div>
+ <form class="contact-form" id="contactForm" action="https://formsubmit.co/peddaguravagarihemanthreddy@gmail.com" method="POST">
+ <input type="hidden" name="_subject" value="New message from Hemanth's portfolio website">
+ <input type="hidden" name="_template" value="table">
+ <input type="hidden" name="_captcha" value="false">
+ <div class="field"><label for="reason">I'm interested in *</label>
+ <select id="reason" name="Interest" required><option value="" disabled selected>Select one</option><option>Project collaboration</option><option>Electronics and embedded systems</option><option>Artificial intelligence / software</option><option>Business and innovation</option><option>Learning and networking</option><option>Other</option></select></div>
+ <div class="form-row"><div class="field"><label for="name">Your name *</label><input id="name" name="Name" autocomplete="name" placeholder="Full name" required maxlength="100"></div>
+ <div class="field"><label for="email">Email address *</label><input id="email" name="Email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="160"></div></div>
+ <div class="field"><label for="subject">Subject</label><input id="subject" name="Subject" placeholder="What would you like to discuss?" maxlength="150"></div>
+ <div class="field"><label for="message">Message *</label><textarea id="message" name="Message" placeholder="Write your message here..." required maxlength="5000"></textarea></div>
+ <button class="btn primary" type="submit">Send Message ↗</button>
+ <div class="form-status" id="formStatus"></div>
+ <p class="form-note">The first submission may require you to confirm your email address with FormSubmit before messages can be delivered.</p>
+ </form>
+ <div class="panel-section">Direct Email</div>
+ <a class="setting-option" href="mailto:peddaguravagarihemanthreddy@gmail.com"><span><strong>peddaguravagarihemanthreddy@gmail.com</strong><small>Open your email application.</small></span><span class="option-mark">↗</span></a>`;
+ $("#contactForm").addEventListener("submit",()=>{
+  const status=$("#formStatus");
+  status.textContent="Submitting your message. Follow any confirmation instructions shown by the service.";
+  status.classList.add("show");
+ });
+}
+
+function openCallScreen(){
+ closeMenu();
+ closePanel();
+ callOverlay.classList.add("open");
+ callOverlay.setAttribute("aria-hidden","false");
+ callAudio.src="";
+ const candidates=assetCandidates("callbackground.mp3");
+ let index=0;
+ function tryPlay(){
+  if(index>=candidates.length){
+   notify("Add callbackground.mp3 to your photos or images folder for background music.");
+   return;
+  }
+  callAudio.src=candidates[index++];
+  callAudio.load();
+  callAudio.play().catch(()=>{if(index<candidates.length)tryPlay()});
+ }
+ tryPlay();
+}
+function closeCallScreen(){
+ callOverlay.classList.remove("open");
+ callOverlay.setAttribute("aria-hidden","true");
+ callAudio.pause();
+ callAudio.currentTime=0;
+ $("#muteCall").textContent="Mute Music";
+ callAudio.muted=false;
+}
+
+menuButton.addEventListener("click",toggleMenu);
+$("#closePanel").addEventListener("click",closePanel);
+scrim.addEventListener("click",closePanel);
+$("#endCall").addEventListener("click",closeCallScreen);
+$("#muteCall").addEventListener("click",()=>{
+ callAudio.muted=!callAudio.muted;
+ $("#muteCall").textContent=callAudio.muted?"Unmute Music":"Mute Music";
+});
+callOverlay.addEventListener("click",e=>{if(e.target===callOverlay)closeCallScreen()});
+
+document.addEventListener("click",event=>{
+ if(!event.target.closest(".menu-wrap"))closeMenu();
+ const viewButton=event.target.closest("[data-view]");
+ if(viewButton){navigate(viewButton.dataset.view);return}
+ const actionButton=event.target.closest("[data-action]");
+ if(actionButton){
+  const action=actionButton.dataset.action;
+  if(action==="call")openCallScreen();
+  if(action==="read-story"){
+   $("#fullStory").classList.add("revealed");
+   closePanel();
+   $("#fullStory").scrollIntoView({behavior:"smooth"});
+  }
+ }
+});
+
+$("[data-home-link]").addEventListener("click",event=>{
+ event.preventDefault();
+ navigate("home");
+});
+
+panelContent.addEventListener("click",event=>{
+ const pageButton=event.target.closest("[data-settings-page]");
+ if(pageButton){
+  const page=pageButton.dataset.settingsPage;
+  if(page==="appearance")renderAppearance();
+  if(page==="wallpaper")renderWallpaper();
+  if(page==="widgets")renderWidgets();
+  if(page==="window")renderWindowControls();
+  return;
+ }
+ if(event.target.closest("#settingsBack")){renderSettingsHome();return}
+ const themeButton=event.target.closest("[data-theme]");
+ if(themeButton){setTheme(themeButton.dataset.theme);return}
+ const wallpaperButton=event.target.closest("[data-wallpaper]");
+ if(wallpaperButton){applyWallpaper(wallpaperButton.dataset.wallpaper);return}
+ if(event.target.closest("#clearWallpaper")){applyWallpaper("none");renderWallpaper();notify("Default background restored.");return}
+ if(event.target.closest("#fullscreenButton")){
+  if(!document.fullscreenElement&&document.documentElement.requestFullscreen){
+   document.documentElement.requestFullscreen().catch(()=>notify("Full-screen mode is not available."));
+  }else if(document.exitFullscreen){document.exitFullscreen()}
+  return;
+ }
+ if(event.target.closest("#resetSettings")){
+  ["hr-theme","hr-wallpaper","hr-clock","hr-date","hr-projects","hr-motion","hr-compact"].forEach(key=>{try{localStorage.removeItem(key)}catch(e){}});
+  body.classList.remove("reduced-motion","compact-mode");
+  setTheme("midnight");
+  applyWallpaper("none");
+  renderSettingsHome();
+  notify("Settings reset.");
+ }
+});
+panelContent.addEventListener("change",event=>{
+ const el=event.target;
+ if(el.id==="clockToggle"){storageSet("hr-clock",el.checked?"on":"off");updateClock()}
+ if(el.id==="dateToggle"){storageSet("hr-date",el.checked?"on":"off");updateClock()}
+ if(el.id==="projectsToggle"){storageSet("hr-projects",el.checked?"on":"off");$("#projects").style.display=el.checked?"":"none"}
+ if(el.id==="motionToggle"){storageSet("hr-motion",el.checked?"on":"off");body.classList.toggle("reduced-motion",el.checked)}
+ if(el.id==="compactToggle"){storageSet("hr-compact",el.checked?"on":"off");body.classList.toggle("compact-mode",el.checked)}
+});
+
+function updateClock(){
+ const clock=$("#taskTime");
+ clock.style.display=storageGet("hr-clock")==="off"?"none":"";
+ const now=new Date();
+ clock.textContent=new Intl.DateTimeFormat(undefined,{hour:"2-digit",minute:"2-digit"}).format(now);
+ clock.title=storageGet("hr-date")==="on"?new Intl.DateTimeFormat(undefined,{dateStyle:"full"}).format(now):"Current local time";
+}
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){closeMenu();closePanel();closeCallScreen()}
+});
+
+$("#year").textContent=new Date().getFullYear();
+setTheme(selectedTheme,false);
+body.classList.toggle("reduced-motion",storageGet("hr-motion")==="on");
+body.classList.toggle("compact-mode",storageGet("hr-compact")==="on");
+$("#projects").style.display=storageGet("hr-projects")==="off"?"":"";
+if(selectedWallpaper!=="none")applyWallpaper(selectedWallpaper,false);
+
+findAsset("homebackground.png",url=>{
+ if(url&&selectedWallpaper==="none")$(".hero").style.setProperty("--hero-image",`url("${url}")`);
+});
+updateClock();
+setInterval(updateClock,30000);
+
+})();
+</script>
+</body>
+</html>
